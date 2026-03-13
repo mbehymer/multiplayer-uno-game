@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplayer Uno</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="lobby" class="screen">
+        <h1>Uno Multiplayer</h1>
+        <div id="player-setup">
+            <input type="text" id="player-name" placeholder="Enter your name" maxlength="20">
+            <button id="join-btn">Join Game</button>
+        </div>
+        <div id="player-list">
+            <h2>Players:</h2>
+            <ul id="players"></ul>
+        </div>
+        <button id="ready-btn" disabled>Ready to Play</button>
+        <p id="status">Waiting for players...</p>
+    </div>
+
+    <div id="game" class="screen hidden">
+        <div id="game-header">
+            <h2 id="current-player">Waiting...</h2>
+            <div id="direction-indicator">→</div>
+        </div>
+
+        <div id="discard-pile">
+            <div id="discard-card" class="card">
+                <!-- color/value spans use same classes as hand cards for styling -->
+                <span id="discard-color" class="color"></span>
+                <span id="discard-value" class="value"></span>
+            </div>
+        </div>
+
+        <div id="player-hands">
+            <div id="other-players"></div>
+        </div>
+
+        <div id="your-hand">
+            <h3>Your Hand:</h3>
+            <div id="hand-cards"></div>
+        </div>
+
+        <div id="game-controls">
+            <button id="draw-btn">Draw Card</button>
+            <button id="uno-btn" disabled>Say UNO!</button>
+        </div>
+
+        <div id="color-selection" class="hidden">
+            <h3>Choose a color:</h3>
+            <button class="color-btn" data-color="red">Red</button>
+            <button class="color-btn" data-color="blue">Blue</button>
+            <button class="color-btn" data-color="green">Green</button>
+            <button class="color-btn" data-color="yellow">Yellow</button>
+        </div>
+    </div>
+
+    <div id="game-over" class="screen hidden">
+        <h1 id="winner-message"></h1>
+        <button id="play-again-btn">Play Again</button>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
